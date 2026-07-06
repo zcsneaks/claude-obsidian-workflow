@@ -1,0 +1,29 @@
+What It Does
+Takes raw notes and brain dumps and organizes them into cohesive, tagged categories. Over time, Obsidian surfaces similarities and connects related concepts automatically whenever they come up again — building a knowledge graph instead of a flat pile of notes.
+
+Why I Built It
+To organize notes across CS coursework, TryHackMe writeups, CyLab rooms, and general cybersecurity learning into a single, connected knowledge base — a "second brain" I can query instead of re-reading.
+
+Architecture
+Obsidian — with the Local REST API community plugin enabled
+MCP server — run via uv/uvx (Windows PowerShell)
+Claude Desktop + Claude Code
+
+Flow:
+Claude ↔ MCP Server ↔ Local REST API ↔ Obsidian Vault
+Setup
+
+Installed uv/uvx via PowerShell
+Installed the Local REST API community plugin in Obsidian to generate an API key
+Used Claude to determine the correct API key format/config structure needed
+Created a config JSON and a Claude-specific folder in AppData so Claude could locate it
+Restarted both Obsidian and Claude — connection confirmed
+Used Claude Code to begin migrating existing notes into the vault and building out the initial knowledge map
+
+Practical Workflows
+Claude now references the Obsidian vault directly instead of relying on in-chat memory alone. Real use cases:
+
+"Review my weekly notes on what I learned"
+"Quiz me on the last month of material"
+Pulling TryHackMe/CyLab writeups into study sessions without re-pasting content
+
